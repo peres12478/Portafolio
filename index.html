@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio personal de habilidades, proyectos, experiencia e intereses.">
+  <meta name="theme-color" content="#fafbfc">
+  <title>Portafolio personal</title>
+  <link rel="icon" href="assets/icons/orbit.svg" type="image/svg+xml">
+  <!-- Framework y librerias externas (requieren conexion a internet). -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/alerts.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/alerts.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/skills.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/experience.js"></script>
+  <script defer src="js/interests.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="antialiased">
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell nav-layout flex items-center justify-between">
+      <a class="brand inline-flex items-center gap-2" href="#inicio" aria-label="Portafolio, inicio"><img src="assets/icons/orbit.svg" width="32" height="32" alt="">Portafolio<span>.</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span data-icon="menu" aria-hidden="true"></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="location">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#intereses">Intereses</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main-content">
+    <section id="inicio" class="hero grid items-center" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Hola, soy<br><span id="profile-name">Tu nombre.</span></h1>
+        <a class="primary-button inline-flex items-center gap-2" id="github-profile" target="_blank" rel="noopener noreferrer" href="#" data-icon-label="github"><span data-icon="github" aria-hidden="true"></span>Mi GitHub<span data-icon="arrow-up-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-visual">
+        <svg class="orbit-art" viewBox="0 0 520 420" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <ellipse cx="260" cy="210" rx="225" ry="84" transform="rotate(-34 260 210)"/>
+            <ellipse cx="260" cy="210" rx="210" ry="125" transform="rotate(33 260 210)" stroke-dasharray="3 8"/>
+            <circle cx="260" cy="210" r="176" stroke-dasharray="1 7"/>
+            <path d="M29 73L67 47L114 82L139 33 M408 63L450 42L491 90 M30 323L71 350L111 316 M406 357L443 323L490 347"/>
+          </g>
+          <g fill="currentColor"><circle cx="29" cy="73" r="2.5"/><circle cx="67" cy="47" r="3"/><circle cx="114" cy="82" r="2.5"/><circle cx="139" cy="33" r="2"/><circle cx="408" cy="63" r="2.5"/><circle cx="450" cy="42" r="2.5"/><circle cx="491" cy="90" r="2"/><circle cx="30" cy="323" r="2"/><circle cx="71" cy="350" r="3"/><circle cx="111" cy="316" r="2"/><circle cx="406" cy="357" r="2"/><circle cx="443" cy="323" r="2.5"/><circle cx="490" cy="347" r="2"/></g>
+          <g class="orbit-satellite"><circle cx="436" cy="91" r="5" fill="#52647d"/><circle cx="436" cy="91" r="10" fill="none" stroke="#94a3b8"/></g>
+          <path d="M25 200v12m-6-6h12M475 231v12m-6-6h12" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <div class="portrait"><img id="profile-photo" src="assets/images/perfil.jpeg" width="320" height="400" alt="Fotografía personal"></div>
+      </div>
+    </section>
+    <section class="page-section about-layout grid" id="sobre-mi" aria-labelledby="about-title">
+      <div><p class="eyebrow">01 / PERFIL</p><h2 id="about-title">Sobre mí<span>.</span></h2></div>
+      <div id="about-content" class="about-content text-slate-600"></div>
+    </section>
+    <section class="page-section" id="habilidades" aria-labelledby="skills-title">
+      <p class="eyebrow">02 / CONOCIMIENTOS</p><h2 id="skills-title">Habilidades<span>.</span></h2>
+      <div id="skill-content" class="space-y-6"></div>
+    </section>
+    <section class="page-section" id="proyectos" aria-labelledby="projects-title">
+      <p class="eyebrow">03 / TRABAJOS REALIZADOS</p><h2 id="projects-title">Proyectos<span>.</span></h2>
+      <div id="project-filters" class="filters flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos"></div>
+      <div id="project-content" class="project-grid grid grid-cols-1 min-[451px]:grid-cols-2 gap-4" aria-live="polite"></div>
+    </section>
+    <section class="page-section" id="experiencia" aria-labelledby="experience-title">
+      <p class="eyebrow">04 / TRAYECTORIA PROFESIONAL</p><h2 id="experience-title">Experiencia<span>.</span></h2>
+      <div id="experience-content"></div>
+    </section>
+    <section class="page-section last-section" id="intereses" aria-labelledby="interest-title">
+      <p class="eyebrow">05 / MÁS SOBRE MÍ</p><h2 id="interest-title">Intereses personales<span>.</span></h2>
+      <div id="interest-content" class="interest-grid grid grid-cols-1 min-[451px]:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+  <noscript><p class="shell">Activa JavaScript para visualizar las habilidades, proyectos, experiencia e intereses.</p></noscript>
+</body>
+</html>
