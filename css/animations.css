@@ -12,3 +12,22 @@
 .blackhole-close:hover,.blackhole-close:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:3px}
 .blackhole-close svg{width:20px;height:20px}
 html.blackhole-active,html.blackhole-active body{overflow:hidden;overscroll-behavior:none;scroll-behavior:auto!important}
+
+/* Microinteracciones de iconos, sin movimiento continuo que distraiga. */
+@media(prefers-reduced-motion:no-preference){
+  .brand img,.tech-logo,.category-icon,.interest-icon svg,.company-icon svg,.footer-link img,
+  .primary-button svg,.repo-link svg,.text-button svg,.menu-toggle svg,.blackhole-close svg{
+    transform-origin:center;transform-box:fill-box;
+    transition:transform .3s cubic-bezier(.2,.75,.3,1),filter .3s ease;
+  }
+  .skill-card:is(:hover,:focus-within) .tech-logo{transform:translateY(-3px) rotate(-7deg) scale(1.1)}
+  .project-card:is(:hover,:focus-within) .project-category svg,.filter:is(:hover,:focus-visible) .category-icon{transform:scale(1.13) rotate(-5deg)}
+  .interest-card:is(:hover,:focus-within) .interest-icon svg{transform:translateY(-3px) rotate(-8deg) scale(1.12)}
+  .interest-card:is(:hover,:focus-within) [data-icon="orbit"] svg,.interest-card:is(:hover,:focus-within) [data-icon="atom"] svg{transform:rotate(24deg) scale(1.12)}
+  .experience-item:is(:hover,:focus-within) .company-icon svg{transform:translateY(-2px) rotate(-6deg)}
+  .brand:is(:hover,:focus-visible) img{transform:rotate(25deg) scale(1.08)}
+  .footer-link:is(:hover,:focus-visible) img{transform:translateY(-3px) scale(1.1)}
+  :is(.primary-button,.repo-link,.text-button):is(:hover,:focus-visible) [data-icon="arrow-up-right"] svg{transform:translate(2px,-2px)}
+  .primary-button:is(:hover,:focus-visible) [data-icon="github"] svg,.primary-button:is(:hover,:focus-visible) [data-icon="file-text"] svg,.text-button:is(:hover,:focus-visible) [data-icon="info"] svg{transform:translateY(-2px) scale(1.08)}
+  .menu-toggle:is(:hover,:focus-visible) svg,.blackhole-close:is(:hover,:focus-visible) svg{transform:rotate(8deg) scale(1.08)}
+}

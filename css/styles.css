@@ -133,3 +133,12 @@ body{padding-bottom:calc(var(--footer-height) + env(safe-area-inset-bottom,0px))
 .footer-link img{width:30px;height:30px;object-fit:contain}
 html[data-theme='dark'] .site-footer{box-shadow:0 -6px 24px rgba(0,0,0,.22)}
 html[data-theme='dark'] .footer-link img{filter:brightness(0) invert(.93)}
+
+/* Acciones del perfil y enlaces de proyectos con sitio web. */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero-actions .cv-button{color:var(--ink);background:var(--white);border-color:var(--line)}
+.hero-actions .cv-button:hover{background:var(--soft);border-color:var(--accent)}
+.project-links{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 14px;margin-top:auto;border-top:1px solid var(--line)}
+.project-links .repo-link{width:auto;flex:1 0 auto;min-width:0;margin:0;border-top:0;white-space:nowrap}
+html[data-theme='dark'] .hero-actions .cv-button{color:var(--ink);background:var(--white);border-color:var(--line)}
+html[data-theme='dark'] .hero-actions .cv-button:hover{background:var(--soft);border-color:var(--accent)}

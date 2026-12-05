@@ -6,7 +6,7 @@
     { name:'The-Traument', category:'VideoJuego', description:'Proyecto personal de un videojuego desarrollado en Unity.', technologies:['c#'], repository:'https://github.com/peres12478/The-Traument', private:true },
     { name:'Astro-School', category:'Software', description:'istema de creación de profesores y estudiantes integrada a una base de datos.', technologies:['java','SQL'], repository:'https://github.com/peres12478/Astro-School', private:false },
     { name:'Proyecto-Angular', category:'Software', description:'Sistema de practica en angular probando distintas funciones .', technologies:['TypeScript','Html' , 'Angular' , 'CSS'], repository:'https://github.com/peres12478/Proyecto_Angular', private:false },
-    { name:'Oneworld', category:'Software', description:'Proyecto de práctica de desarrollo frontend que integra múltiples APIs para ofrecer una experiencia que va más allá de la web, con un enfoque didáctico y jugable.', technologies:['Frontend','APIs'], repository:'https://github.com/peres12478/Oneworld', private:false }
+    { name:'Oneworld', category:'Software', description:'Proyecto de práctica de desarrollo frontend que integra múltiples APIs para ofrecer una experiencia que va más allá de la web, con un enfoque didáctico y jugable.', technologies:['Frontend','APIs'], repository:'https://github.com/peres12478/Oneworld', private:false, website:'https://oneworld-xj09.netlify.app' }
   ];
   P.renderProjects=()=>{
     const filters=document.getElementById('project-filters'),content=document.getElementById('project-content');
@@ -23,7 +23,13 @@
     const draw=()=>{
       filters.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(categories[Number(b.dataset.category)]===active)));
       const list=projects.map((p,i)=>({p,i})).filter(({p})=>active==='Todos'||p.category===active);
-      content.innerHTML=list.map(({p,i})=>`<article class="project-card"><span class="small project-category">${categoryIcon(p.category)}${e(p.category)}</span><h3>${e(p.name)}</h3><p>${e(p.description)}</p>${P.tags(p.technologies)}${!p.private&&P.validGithub(p.repository)?`<a class="repo-link" href="${e(p.repository)}" target="_blank" rel="noopener noreferrer">Ver repositorio ${P.icon('arrow-up-right')}</a>`:`<button type="button" class="repo-link" data-repo="${i}">Ver repositorio ${P.icon(p.private?'lock':'arrow-up-right')}</button>`}</article>`).join('')||'<p class="empty-state">Todavía no hay proyectos en esta categoría.</p>';
+      content.innerHTML=list.map(({p,i})=>{
+        const repositoryLink=!p.private&&P.validGithub(p.repository)
+          ?`<a class="repo-link" href="${e(p.repository)}" target="_blank" rel="noopener noreferrer">Ver repositorio ${P.icon('arrow-up-right')}</a>`
+          :`<button type="button" class="repo-link" data-repo="${i}">Ver repositorio ${P.icon(p.private?'lock':'arrow-up-right')}</button>`;
+        const links=p.website?`<div class="project-links">${repositoryLink}<a class="repo-link" href="${e(p.website)}" target="_blank" rel="noopener noreferrer">Visitar página ${P.icon('arrow-up-right')}</a></div>`:repositoryLink;
+        return `<article class="project-card"><span class="small project-category">${categoryIcon(p.category)}${e(p.category)}</span><h3>${e(p.name)}</h3><p>${e(p.description)}</p>${P.tags(p.technologies)}${links}</article>`;
+      }).join('')||'<p class="empty-state">Todavía no hay proyectos en esta categoría.</p>';
       P.refreshIcons();
     };
     filters.addEventListener('click',ev=>{const b=ev.target.closest('[data-category]');if(!b)return;active=categories[Number(b.dataset.category)];draw();});
