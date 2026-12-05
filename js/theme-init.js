@@ -1,0 +1,1 @@
+(()=>{let choice='auto';try{const saved=localStorage.getItem('portfolio-theme');if(['auto','light','dark'].includes(saved))choice=saved;}catch{}document.documentElement.dataset.themeChoice=choice;document.documentElement.dataset.theme=choice==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):choice;})();

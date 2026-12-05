@@ -1,10 +1,13 @@
 (() => {
-  const P=window.Portfolio;
+  const P=window.Portfolio = window.Portfolio || {};
   P.escape = (v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const e=P.escape;
   P.tags=(items=[])=>`<div class="tags flex flex-wrap gap-1">${items.map(t=>`<span class="tag">${e(t)}</span>`).join('')}</div>`;
   P.icon=(name)=>`<span data-icon="${e(name)}" aria-hidden="true"></span>`;
   const shapes={
+    'scan-eye':'<path d="M4 7V4h3m10 0h3v3M4 17v3h3m10 0h3v-3"/><path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="12" cy="12" r="2"/>',
+    'gamepad-2':'<path d="M6 7h12c2 0 3 2 3.5 5.5s.5 5.5-1.5 5.5c-1.5 0-3-2-4-3H8c-1 1-2.5 3-4 3-2 0-2-2-1.5-5.5S4 7 6 7zM6 11v4m-2-2h4m8-1h.01M19 14h.01"/>',
+    'code-xml':'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
     'menu':'<path d="M4 6h16M4 12h16M4 18h16"/>',
     'x':'<path d="m6 6 12 12M18 6 6 18"/>',
     'arrow-up-right':'<path d="M7 17 17 7M7 7h10v10"/>',
@@ -36,6 +39,6 @@
       window.alert('No se pudo cargar SweetAlert2. Comprueba tu conexión a internet y recarga la página.');
     }
   };
-  P.repositoryNotice=(isPrivate=false)=>P.showInfo({title:isPrivate?'Repositorio privado':'Enlace pendiente',icon:isPrivate?'lock':'github',html:`<p>${isPrivate?'El código fuente no está disponible públicamente.':'Todavía no se ha configurado el enlace de GitHub. Se podrá añadir en js/data.js.'}</p>`});
+  P.repositoryNotice=(isPrivate=false)=>P.showInfo({title:isPrivate?'Repositorio privado':'Enlace pendiente',icon:isPrivate?'lock':'github',html:`<p>${isPrivate?'El código fuente no está disponible públicamente.':'Todavía no se ha configurado el enlace de GitHub. Se podrá añadir en js/main.js o js/projects.js.'}</p>`});
 
 })();

@@ -1,5 +1,14 @@
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes orbit-rotate{to{transform:rotate(360deg)}}
 .orbit-satellite{transform-origin:260px 210px;animation:orbit-rotate 75s linear infinite}.project-card{animation:rise .25s ease-out both}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+.portrait-trigger{padding:0;display:block;cursor:pointer;touch-action:manipulation;transition:box-shadow .25s,border-color .25s}
+.portrait-trigger:hover,.portrait-trigger:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent),0 12px 34px #0f172a18}
+.blackhole-effect[hidden]{display:none!important}
+.blackhole-effect{position:fixed;inset:0;z-index:99999;overflow:hidden;isolation:isolate;touch-action:none;overscroll-behavior:contain}
+.blackhole-effect canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.blackhole-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:40px;height:40px;display:grid;place-items:center;background:#10121bd9;color:#fff;border:1px solid #ffffff40;border-radius:50%;opacity:.82;transition:opacity .2s;z-index:2}
+.blackhole-close:hover,.blackhole-close:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:3px}
+.blackhole-close svg{width:20px;height:20px}
+html.blackhole-active,html.blackhole-active body{overflow:hidden;overscroll-behavior:none;scroll-behavior:auto!important}

@@ -14,17 +14,20 @@ Portafolio de una pagina con diseno minimalista e inspiracion astronomica. HTML,
 - `css/styles.css`: identidad visual y detalles personalizados.
 - `css/animations.css`: animaciones y movimiento reducido.
 - `css/alerts.css`: estilos de SweetAlert2.
-- `js/data.js`: datos personales, habilidades, proyectos, experiencia e intereses.
 - `js/tailwind-config.js`: desactiva Preflight para respetar el diseno personalizado.
-- `js/main.js`: inicializacion.
-- `js/navigation.js`, `skills.js`, `projects.js`, `experience.js`, `interests.js`: componentes.
+- `js/main.js`: datos personales e inicializacion.
+- `js/navigation.js`: navegacion.
+- `js/skills.js`: habilidades e idiomas.
+- `js/projects.js`: proyectos y repositorios.
+- `js/experience.js`: experiencia.
+- `js/interests.js`: intereses personales.
 - `js/alerts.js`: llamadas reales a `Swal.fire()` e iconos.
 - `assets/images/`: fotografia y logos personales.
 - `assets/icons/`: iconos de tecnologias y recursos graficos propios; Devicon se carga por CDN cuando esta disponible.
 
 ## Personalizar
 
-Edita `js/data.js`. Conserva los nombres de propiedades. Para cambiar la fotografia, coloca el archivo en `assets/images/` y modifica `profile.photo`. Las URL de repositorios publicos abren GitHub directamente; los privados o pendientes muestran SweetAlert2.
+Edita la informacion en el archivo de la seccion correspondiente: `js/main.js`, `js/skills.js`, `js/projects.js`, `js/experience.js` o `js/interests.js`. Conserva los nombres de propiedades. Para cambiar la fotografia, coloca el archivo en `assets/images/` y modifica `profile.photo`. Las URL de repositorios publicos abren GitHub directamente; los privados o pendientes muestran SweetAlert2.
 
 ## Dependencias
 
